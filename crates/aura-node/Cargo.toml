@@ -1,0 +1,20 @@
+﻿[package]
+name = "aura-node"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Daemon runtime and service orchestration"
+
+[dependencies]
+aura-core.workspace = true
+aura-crypto.workspace = true
+aura-data-model.workspace = true
+aura-storage.workspace = true
+aura-network.workspace = true
+tokio.workspace = true
+serde.workspace = true
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+clap = { version = "4.4", features = ["derive"] }

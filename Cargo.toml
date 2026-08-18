@@ -1,0 +1,38 @@
+﻿[workspace]
+resolver = "2"
+members = [
+    "crates/aura-core",
+    "crates/aura-crypto",
+    "crates/aura-data-model",
+    "crates/aura-storage",
+    "crates/aura-network",
+    "crates/aura-node",
+    "crates/aura-cli",
+    "crates/aura-sdk"
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["AURA Protocol Working Group"]
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+aura-core = { path = "crates/aura-core" }
+aura-crypto = { path = "crates/aura-crypto" }
+aura-data-model = { path = "crates/aura-data-model" }
+aura-storage = { path = "crates/aura-storage" }
+aura-network = { path = "crates/aura-network" }
+aura-node = { path = "crates/aura-node" }
+aura-cli = { path = "crates/aura-cli" }
+aura-sdk = { path = "crates/aura-sdk" }
+openssl = { version = "0.10", features = ["vendored"] }
+openssl-sys = { version = "0.9", features = ["vendored"] }
+uuid = { version = "1.6", features = ["v4", "serde"] }
+
+serde = { version = "1.0", features = ["derive"] }
+tokio = { version = "1.35", features = ["full"] }
+async-trait = "0.1"
+thiserror = "1.0"
+blake3 = "1.5"
+crc32fast = "1.3"

@@ -1,0 +1,11 @@
+﻿pub const AURA_MAGIC_BYTES: [u8; 4] = [0x41, 0x55, 0x52, 0x41];
+pub const WAL_FILE_MAGIC: [u8; 4] = [0x41, 0x55, 0x52, 0x41];
+pub const WAL_HEADER_SIZE_BYTES: usize = 48;
+pub const WIRE_HEADER_SIZE_BYTES: usize = 24;
+pub const MAX_PAYLOAD_BOUND_BYTES: usize = 4 * 1024 * 1024;
+pub const RABIN_MIN_CHUNK_BYTES: u32 = 256 * 1024;
+pub const RABIN_TARGET_CHUNK_BYTES: u32 = 1024 * 1024;
+pub const RABIN_MAX_CHUNK_BYTES: u32 = 4 * 1024 * 1024;
+pub const RABIN_WINDOW_SIZE_BYTES: usize = 64;
+pub const DEFAULT_MAX_ACTIVE_PEERS: usize = 250;
+pub const DEFAULT_P2P_CONNECT_TIMEOUT_MS: u64 = 5000;

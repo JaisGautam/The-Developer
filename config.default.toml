@@ -1,0 +1,33 @@
+﻿config_version = 1
+migration_version = 1
+[node]
+node_id = "0000000000000000000000000000000000000000000000000000000000000000"
+read_only = false
+[network]
+listen_address = "0.0.0.0"
+quic_port = 9000
+max_active_peers = 250
+peer_connect_timeout_ms = 5000
+s_kademlia_c1_static_difficulty = 12
+s_kademlia_c2_dynamic_difficulty = 8
+bootstrap_nodes = []
+[storage]
+data_directory = "/var/lib/aura"
+engine = "RocksDB"
+max_storage_budget_gb = 500
+high_watermark_percent = 90
+low_watermark_percent = 75
+[cache]
+metadata_cache_max_entries = 100000
+chunk_read_cache_mb = 1024
+routing_cache_ttl_sec = 600
+[limits]
+max_concurrent_uploads = 32
+max_concurrent_repairs = 8
+global_bandwidth_ingress_kbps = 100000
+global_bandwidth_egress_kbps = 100000
+max_memory_allocation_mb = 4096
+[features]
+enable_gateway_api = false
+enable_metrics_exporter = true
+enable_simulation_hooks = false

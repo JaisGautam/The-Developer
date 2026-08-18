@@ -1,0 +1,16 @@
+﻿[package]
+name = "aura-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Operator CLI for AURA Protocol"
+
+[dependencies]
+aura-core.workspace = true
+aura-crypto.workspace = true
+aura-node.workspace = true
+clap = { version = "4.4", features = ["derive"] }
+tokio.workspace = true
+serde.workspace = true
+toml = "0.8"

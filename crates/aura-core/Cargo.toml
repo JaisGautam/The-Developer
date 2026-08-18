@@ -1,0 +1,15 @@
+﻿[package]
+name = "aura-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Core constants, errors, traits, and state machines"
+[dependencies]
+serde.workspace = true
+async-trait.workspace = true
+thiserror.workspace = true
+blake3.workspace = true
+crc32fast.workspace = true
+uuid.workspace = true
+openssl.workspace = true
