@@ -1,38 +1,3 @@
-﻿// use thiserror::Error;
-// #[repr(u32)]
-// #[derive(Debug, Error, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-// pub enum AuraError {
-//     #[error("AURA-1001: Wire frame buffer underflow")] FrameUnderflow = 1001,
-//     #[error("AURA-1002: Invalid protocol magic header bytes")] InvalidMagicHeader = 1002,
-//     #[error("AURA-1003: Payload size exceeds 4 MiB")] PayloadBoundsExceeded = 1003,
-//     #[error("AURA-1004: Header CRC mismatch")] HeaderCrcMismatch = 1004,
-//     #[error("AURA-1005: Payload CRC mismatch")] PayloadCrcMismatch = 1005,
-//     #[error("AURA-1006: Unsupported protocol version")] UnsupportedProtocolVersion = 1006,
-//     #[error("AURA-2001: Invalid signature")] InvalidSignature = 2001,
-//     #[error("AURA-2002: Key revoked")] KeyRevoked = 2002,
-//     #[error("AURA-2003: Capability unauthorized")] CapabilityUnauthorized = 2003,
-//     #[error("AURA-2004: S/Kademlia puzzle failed")] SKademliaPuzzleFailed = 2004,
-//     #[error("AURA-3001: Chunk not found")] ChunkNotFound = 3001,
-//     #[error("AURA-3002: Disk space exhausted")] DiskSpaceExhausted = 3002,
-//     #[error("AURA-3003: Corrupted block checksum")] CorruptedBlockChecksum = 3003,
-//     #[error("AURA-3004: CAS read timeout")] StorageReadTimeout = 3004,
-//     #[error("AURA-4001: Peer unreachable")] PeerUnreachable = 4001,
-//     #[error("AURA-4002: DHT lookup timeout")] DHTLookupTimeout = 4002,
-//     #[error("AURA-4003: Routing bucket full")] RoutingBucketFull = 4003,
-//     #[error("AURA-5001: Path not found")] PathNotFound = 5001,
-//     #[error("AURA-5002: Metadata conflict")] MetadataConflict = 5002,
-//     #[error("AURA-7001: WAL magic mismatch")] WALMagicMismatch = 7001,
-//     #[error("AURA-7002: WAL fsync failed")] WALFsyncFailed = 7002,
-//     #[error("AURA-7003: Memory exhausted")] ResourceMemoryExhausted = 7003,
-//     #[error("AURA-7004: Read-only mode")] ReadOnlyMaintenanceMode = 7004,
-//     #[error("AURA-7005: Write path gated")] WritePathGated = 7005,
-// }
-// pub type AuraResult<T> = Result<T, AuraError>;
-
-
-
-// File: crates/aura-core/src/errors.rs
-
 //! Unified, crate-wide error taxonomy for AURA.
 
 use std::time::Duration;
@@ -42,6 +7,16 @@ use thiserror::Error;
 /// multiple subsystems.
 #[derive(Debug, Error)]
 pub enum AuraError {
+    #[error("Payload bounds exceeded")]
+    PayloadBoundsExceeded,
+    #[error("Peer unreachable")]
+    PeerUnreachable,
+    #[error("Path not found")]
+    PathNotFound,
+    #[error("Invalid magic header")]
+    InvalidMagicHeader,
+    #[error("Unsupported protocol version")]
+    UnsupportedProtocolVersion,
     /// Wraps standard I/O errors.
     #[error("I/O error: {0}")]
     Io(#[from] std::io::Error),
@@ -121,6 +96,27 @@ pub enum AuraError {
     /// UUID parsing failure.
     #[error("UUID parse error: {0}")]
     Uuid(#[from] uuid::Error),
+
+    // ========== WAL & Storage Errors ==========
+    /// WAL magic mismatch error
+    #[error("WAL magic mismatch")]
+    WALMagicMismatch,
+
+    /// WAL fsync failed error
+    #[error("WAL fsync failed")]
+    WALFsyncFailed,
+
+    /// Chunk not found error
+    #[error("Chunk not found")]
+    ChunkNotFound,
+
+    /// Storage read timeout error
+    #[error("Storage read timeout")]
+    StorageReadTimeout,
+
+    /// Disk space exhausted error
+    #[error("Disk space exhausted")]
+    DiskSpaceExhausted,
 }
 
 impl AuraError {

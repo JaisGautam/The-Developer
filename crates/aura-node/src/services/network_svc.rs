@@ -1,32 +1,15 @@
-//! Storage Orchestrator Service (WAL + CAS + RocksDB).
+use aura_core::AuraResult;
 
-use std::sync::Arc;
-use aura_storage::{MonotonicJournal, RocksDBAdapter, CasStore};
+pub struct NetworkService;
 
-pub struct StorageService {
-    journal: Arc<MonotonicJournal>,
-    db: Arc<RocksDBAdapter>,
-    cas: Arc<CasStore>,
+impl NetworkService {
+    pub fn new() -> Self {
+        Self
+    }
 }
 
-impl StorageService {
-    pub fn new(journal: MonotonicJournal, db: RocksDBAdapter, cas: CasStore) -> Self {
-        Self {
-            journal: Arc::new(journal),
-            db: Arc::new(db),
-            cas: Arc::new(cas),
-        }
-    }
-
-    pub fn journal(&self) -> &Arc<MonotonicJournal> {
-        &self.journal
-    }
-
-    pub fn db(&self) -> &Arc<RocksDBAdapter> {
-        &self.db
-    }
-
-    pub fn cas(&self) -> &Arc<CasStore> {
-        &self.cas
+impl Default for NetworkService {
+    fn default() -> Self {
+        Self::new()
     }
 }

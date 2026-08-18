@@ -1,51 +1,24 @@
-//! S/Kademlia Routing Table & Bucket Maintenance.
-
-use std::collections::HashMap;
 use aura_data_model::PeerEntity;
+use std::collections::HashMap;
 
-pub struct SKademliaRoutingTable {
-    self_node_id: [u8; 32],
-    buckets: HashMap<usize, Vec<PeerEntity>>,
+pub struct Discovery {
+    self_node_id: Vec<u8>,
+    peers: HashMap<Vec<u8>, PeerEntity>,
 }
 
-impl SKademliaRoutingTable {
-    pub fn new(self_node_id: [u8; 32]) -> Self {
+impl Discovery {
+    pub fn new(self_node_id: Vec<u8>) -> Self {
         Self {
             self_node_id,
-            buckets: HashMap::new(),
+            peers: HashMap::new(),
         }
     }
 
-    pub fn insert_peer(&mut self, peer: PeerEntity) {
-        let distance = self.xor_distance(&self_node_id, &peer.node_id);
-        let bucket_index = self.lzcnt(distance);
-        
-        let bucket = self.buckets.entry(bucket_index).or_default();
-        if !bucket.iter().any(|p| p.node_id == peer.node_id) {
-            if bucket.len() < 20 {
-                bucket.push(peer);
-            }
-        }
+    pub fn xor_distance(&self, a: &[u8], b: &[u8]) -> Vec<u8> {
+        a.iter().zip(b.iter()).map(|(x, y)| x ^ y).collect()
     }
 
-    fn xor_distance(&self, a: &[u8; 32], b: &[u8; 32]) -> [u8; 32] {
-        let mut dist = [0u8; 32];
-        for i in 0..32 {
-            dist[i] = a[i] ^ b[i];
-        }
-        dist
-    }
-
-    fn lzcnt(&self, distance: [u8; 32]) -> usize {
-        let mut count = 0;
-        for byte in distance {
-            if byte == 0 {
-                count += 8;
-            } else {
-                count += byte.leading_zeros() as usize;
-                break;
-            }
-        }
-        count
+    pub fn find_peers(&self) -> Vec<PeerEntity> {
+        self.peers.values().cloned().collect()
     }
 }

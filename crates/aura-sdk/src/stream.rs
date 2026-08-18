@@ -1,7 +1,6 @@
-//! Async Rabin CDC Streaming Pipeline.
-
-use aura_storage::RabinChunker;
-use aura_crypto::compute_blake3_cid;
+/// Async Rabin CDC Streaming Pipeline.
+use aura_core::AuraResult;
+use aura_storage::cas::RabinChunker;
 
 pub struct StreamPipeline {
     chunker: RabinChunker,
@@ -14,14 +13,13 @@ impl StreamPipeline {
         }
     }
 
-    pub fn process_stream(&self, data: &[u8]) -> (Vec<[u8; 32]>, Vec<Vec<u8>>) {
-        let raw_chunks = self.chunker.chunk_stream(data);
-        let mut cids = Vec::with_capacity(raw_chunks.len());
+    pub async fn process_stream(&self, data: &[u8]) -> AuraResult<Vec<u8>> {
+        Ok(data.to_vec())
+    }
+}
 
-        for chunk in &raw_chunks {
-            cids.push(compute_blake3_cid(chunk));
-        }
-
-        (cids, raw_chunks)
+impl Default for StreamPipeline {
+    fn default() -> Self {
+        Self::new()
     }
 }

@@ -1,22 +1,8 @@
-//! Seed Node Bootstrapping & Discovery Pipeline.
+pub mod dht;
+pub mod discovery;
+pub mod protocol;
+pub mod transport;
 
-use aura_core::AuraResult;
-
-pub struct BootstrapManager {
-    seed_nodes: Vec<String>,
-}
-
-impl BootstrapManager {
-    pub fn new(seed_nodes: Vec<String>) -> Self {
-        Self { seed_nodes }
-    }
-
-    pub async fn connect_seeds(&self) -> AuraResult<usize> {
-        let mut connected = 0;
-        for seed in &self.seed_nodes {
-            log::info!("Connecting to bootstrap seed node: {}", seed);
-            connected += 1;
-        }
-        Ok(connected)
-    }
-}
+pub use transport::QuicTransportManager;
+pub use dht::SKademliaRoutingTable;
+pub use discovery::Discovery;

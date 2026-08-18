@@ -1,6 +1,6 @@
-//! Local CAS Inspection & Chunk Verification Command.
+use aura_core::AuraResult;
 
-pub fn execute_cas_inspect(cid_hex: String) {
-    println!("🔍 Inspecting CAS block for CID: {}", cid_hex);
-    println!("Status: Block exists and checksum verified.");}
-    
+pub fn execute_cas_inspect(cid: String) -> AuraResult<()> {
+    println!("📦 Inspecting CAS object: {}", cid);
+    Ok(())
+}

@@ -1,23 +1,15 @@
-//! P2P Network Service.
+use aura_core::AuraResult;
 
-use aura_network::{QuicTransportManager, SKademliaRoutingTable};
-use std::sync::Arc;
-use tokio::sync::Mutex;
+pub struct RepairScheduler;
 
-pub struct NetworkService {
-    transport: QuicTransportManager,
-    routing_table: Arc<Mutex<SKademliaRoutingTable>>,
+impl RepairScheduler {
+    pub fn new() -> Self {
+        Self
+    }
 }
 
-impl NetworkService {
-    pub fn new(transport: QuicTransportManager, routing_table: SKademliaRoutingTable) -> Self {
-        Self {
-            transport,
-            routing_table: Arc::new(Mutex::new(routing_table)),
-        }
-    }
-
-    pub fn transport(&self) -> &QuicTransportManager {
-        &self.transport
+impl Default for RepairScheduler {
+    fn default() -> Self {
+        Self::new()
     }
 }

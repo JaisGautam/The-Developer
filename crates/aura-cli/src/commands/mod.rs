@@ -1,7 +1,7 @@
+pub mod cas;
 pub mod keygen;
 pub mod start;
 pub mod status;
-pub mod cas;
 
 pub use keygen::execute_keygen;
 pub use start::execute_start;

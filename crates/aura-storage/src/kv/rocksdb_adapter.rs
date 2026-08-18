@@ -1,7 +1,7 @@
 //! Production RocksDB Implementation of KVEngine Trait with Column Families.
 
 use async_trait::async_trait;
-use rocksdb::{DB, Options, ColumnFamilyDescriptor, WriteBatch};
+use rocksdb::{DB, Options, ColumnFamilyDescriptor};
 use std::path::Path;
 use aura_core::{KVEngine, AuraResult, AuraError};
 

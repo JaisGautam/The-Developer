@@ -1,9 +1,11 @@
-//! Operator CLI Entry Point.
-
 use clap::{Parser, Subcommand};
+use aura_core::AuraResult;
+
+mod commands;
 
 #[derive(Parser)]
-#[command(name = "aura", author, version, about = "AURA Protocol Operator CLI")]
+#[command(name = "aura-cli")]
+#[command(about = "AURA CLI Tool", long_about = None)]
 struct Cli {
     #[command(subcommand)]
     command: Commands,
@@ -11,20 +13,23 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
+    /// Generate a new keypair
     Keygen,
+    /// Start the AURA node
     Start {
-        #[arg(short, long, default_value = "config.default.toml")]
-        config: String,
-    },
-    Status,
-    CasInspect {
         #[arg(short, long)]
+        config: Option<String>,
+    },
+    /// Check node status
+    Status,
+    /// Inspect a CAS object
+    CasInspect {
         cid: String,
     },
 }
 
 #[tokio::main]
-async fn main() {
+async fn main() -> AuraResult<()> {
     env_logger::init();
     let cli = Cli::parse();
 

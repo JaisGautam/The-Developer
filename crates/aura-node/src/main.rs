@@ -1,22 +1,15 @@
-//! Daemon Entry Point.
-
-use aura_node::daemon::AuraDaemon;
-use log::error;
+use aura_node::AuraDaemon;
+use aura_core::AuraResult;
 
 #[tokio::main]
-async fn main() {
+async fn main() -> AuraResult<()> {
     env_logger::init();
-
-    let config_path = "config.default.toml";
+    let config_path = std::env::args().nth(1);
     match AuraDaemon::boot(config_path).await {
-        Ok(daemon) => {
-            log::info!("AURA Node running in state: {:?}", daemon.state());
-            tokio::signal::ctrl_c().await.unwrap();
-            log::info!("🛑 Shutdown signal received. Gracefully exiting...");
-        }
+        Ok(daemon) => daemon.run().await,
         Err(e) => {
-            error!("❌ Failed to boot AURA Node daemon: {:?}", e);
-            std::process::exit(1);
+            eprintln!("❌ Failed to start AURA node: {}", e);
+            Err(e)
         }
     }
 }

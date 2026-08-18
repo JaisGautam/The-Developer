@@ -1,22 +1,47 @@
-//! Stream Upload/Download Client Methods.
-
+use crate::stream::StreamPipeline;
 use aura_core::AuraResult;
-use super::stream::StreamPipeline;
 
-pub struct AuraClient {
+pub struct Client {
     pipeline: StreamPipeline,
 }
 
-impl AuraClient {
+impl Client {
     pub fn new() -> Self {
         Self {
             pipeline: StreamPipeline::new(),
         }
     }
 
-    pub fn upload_bytes(&self, data: &[u8]) -> AuraResult<([u8; 32], usize)> {
-        let (cids, _chunks) = self.pipeline.process_stream(data);
-        let root_cid = aura_crypto::compute_merkle_root(&cids);
-        Ok((root_cid, cids.len()))
+    pub async fn process_data(&self, data: &[u8]) -> AuraResult<Vec<u8>> {
+        let result = self.pipeline.process_stream(data).await?;
+        Ok(result)
+    }
+}
+
+impl Default for Client {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+pub struct AuraClient {
+    inner: Client,
+}
+
+impl AuraClient {
+    pub fn new() -> Self {
+        Self {
+            inner: Client::new(),
+        }
+    }
+
+    pub async fn process_data(&self, data: &[u8]) -> AuraResult<Vec<u8>> {
+        self.inner.process_data(data).await
+    }
+}
+
+impl Default for AuraClient {
+    fn default() -> Self {
+        Self::new()
     }
 }

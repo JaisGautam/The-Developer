@@ -1,5 +1,3 @@
-//! # AURA Client SDK Crate
-
 pub mod client;
 pub mod stream;
 
