@@ -18,7 +18,7 @@ impl SKademliaRoutingTable {
             return Err(AuraError::PayloadBoundsExceeded);
         }
         
-        let p_crc = crc32fast::hash(payload);
+        let _p_crc = crc32fast::hash(payload);
         // Validate CRC logic here
         
         Ok(())

@@ -13,7 +13,7 @@ impl QuicTransportManager {
             return Err(AuraError::PayloadBoundsExceeded);
         }
         
-        let h_crc = crc32fast::hash(header);
+        let _h_crc = crc32fast::hash(header);
         // Validate CRC logic here
         
         Ok(())

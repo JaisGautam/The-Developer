@@ -2,7 +2,6 @@ use crate::event_bus::EventBus;
 use crate::services::{IdentityService, NetworkService, RepairScheduler, StorageService};
 use aura_core::AuraResult;
 use aura_network::{Discovery, QuicTransportManager, SKademliaRoutingTable};
-use aura_storage::{kv::RocksDBAdapter, CasStore, MonotonicJournal};
 use std::net::SocketAddr;
 
 pub struct Daemon {
@@ -14,11 +13,11 @@ pub struct Daemon {
 }
 
 impl Daemon {
-    pub async fn new(bind_addr: SocketAddr) -> AuraResult<Self> {
+    pub async fn new(_bind_addr: SocketAddr) -> AuraResult<Self> {
         let event_bus = EventBus::new();
-        let transport = QuicTransportManager::new();
-        let routing_table = SKademliaRoutingTable::new();
-        let discovery = Discovery::new(vec![0u8; 32]);
+        let _transport = QuicTransportManager::new();
+        let _routing_table = SKademliaRoutingTable::new();
+        let _discovery = Discovery::new(vec![0u8; 32]);
 
         Ok(Self {
             event_bus,
@@ -50,7 +49,7 @@ impl AuraDaemon {
 }
 
 impl AuraDaemon {
-    pub async fn boot(config_path: Option<String>) -> AuraResult<Self> {
+    pub async fn boot(_config_path: Option<String>) -> AuraResult<Self> {
         let addr = "0.0.0.0:8080".parse().map_err(|_| aura_core::AuraError::InvalidInput("Invalid address".to_string()))?;
         Self::new(addr).await
     }

@@ -1,4 +1,3 @@
-use aura_core::AuraResult;
 
 pub struct RepairScheduler;
 
