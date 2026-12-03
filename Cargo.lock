@@ -231,6 +231,7 @@ dependencies = [
  "bincode",
  "hex",
  "serde",
+ "serde_json",
 ]
 
 [[package]]
